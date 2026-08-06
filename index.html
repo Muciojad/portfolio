@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=en/index.html">
+    <!-- Ewentualnie JS, który sprawdza język przeglądarki -->
+    <script>
+        var lang = navigator.language || navigator.userLanguage;
+        if (lang.indexOf('pl') > -1) {
+            window.location.href = "pl/index.html";
+        } else {
+            window.location.href = "en/index.html";
+        }
+    </script>
+</head>
+<body></body>
+</html>

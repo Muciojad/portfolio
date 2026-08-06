@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariusz Obajtek | Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            position: relative; /* Dodane, by przełącznik języka był pozycjonowany względem headera */
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px 60px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 700px;
+            font-size: 1.05rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin: 60px 0 30px;
+            font-weight: 600;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .case-study {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 80px;
+            padding-bottom: 40px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        @media (min-width: 768px) {
+            .case-study {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .case-study:nth-of-type(even) {
+                flex-direction: row-reverse;
+            }
+            .cs-content {
+                flex: 1;
+            }
+            .cs-media {
+                flex: 1;
+                position: sticky;
+                top: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        .cs-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .cs-role {
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .cs-role a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .cs-role a:hover {
+            text-decoration: underline;
+        }
+
+        .cs-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .cs-text-block {
+            margin-bottom: 20px;
+        }
+
+        .cs-text-block h4 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cs-text-block p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .cs-media-box {
+            width: 100%;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cs-media-box img, .cs-media-box video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .yt-shorts-wrapper {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            aspect-ratio: 9/16;
+            position: relative;
+        }
+
+        .yt-shorts-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .cs-media-nda {
+            padding: 60px 20px;
+            text-align: center;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--surface),
+                var(--surface) 10px,
+                #192231 10px,
+                #192231 20px
+            );
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-muted);
+        }
+
+        .cs-media-nda span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--surface-hover);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .card .role {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--surface-hover);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portfolio</h1>
+        <h2>Mariusz Obajtek - Unity C# Software Engineer / Generalist</h2>
+        <p>I specialize in creating comprehensive Unity C# architectures, various integrations (hardware, microcontrollers, event kiosks, REST APIs, websockets, SDKs), and developing mobile and R&D applications from scratch.</p>
+        <p>Code samples: <a class="cs-role" href="https://github.com/Muciojad/CodeSamples" target="_blank"> https://github.com/Muciojad/CodeSamples</a></p>
+        <div style="position: absolute; top: 20px; right: 20px; font-weight: 600;">
+            <a href="../pl/index.html" style="color: var(--text-muted); text-decoration: none;">PL</a> | <span style="color: var(--accent);">EN</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Recent Projects</h2>
+        
+        <div class="case-study">
+            <div class="cs-content">
+                <h3 class="cs-title">Audi Revolut F1 Team® Interactive Wall</h3>
+                <div class="cs-role">Lead Unity Software Engineer</div>
+                <div class="cs-tags">
+                    <span class="tag">Live Kiosk</span>
+                    <span class="tag">Hardware API</span>
+                    <span class="tag">State Machines</span>
+                    <span class="tag">Session Management</span>
+                </div>
+                
+                <div class="cs-text-block">
+                    <h4> Project Goal</h4>
+                    <p>Designing and implementing software for 5 parallel interactive kiosks for global F1 events. The event installation required the simultaneous operation of five kiosks, 4 of which offered the opportunity to participate in mini-games and view branding materials.</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4> Challenge & Solution</h4>
+                    <p>One kiosk served as the main kiosk, displaying the leaderboard and controlling the content displayed on the other kiosks (synchronized branding split-video playing simultaneously on all kiosks, handling the interruption of this state when one of the 4 playable kiosks was activated). Additionally, the playable kiosks had to communicate with the leaderboard and collect analytical data. The UI was also highly "event-oriented" and very dynamic.</p>
+                    <br>
+                    <p><strong>I designed and implemented a shared kiosk architecture with separated kiosk roles, based on state machines and an event-driven approach. Using the DOTween library and a custom UI popup system, I brought the dynamic UI design to life across the entire application. I implemented all mini-games according to the game design department's requirements, ensuring appropriate feedback for players at the kiosks.</strong></p>
+                </div>
+            </div>
+            
+            <div class="cs-media">
+                <div class="cs-media-box">
+                    <img src="../img/f1.jpg" alt="F1 Kiosk">
+                </div>
+               <!-- <div class="cs-media-box">
+                    <img src="../img/f1-screens.jpg" alt="F1 Kiosk Screens">
+                </div> -->
+                <div class="cs-media-box">
+                    <div class="yt-shorts-wrapper">
+                        <video controls playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; background-color: #000;">
+                         <source src="../vid/f1.webm" type="video/webm">
+                        Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                    
+                <div class="cs-role" style="text-align: center;">
+                    <a href="https://www.audif1.com/en/2026/melbourne/activation/afloat/sign-up" target="_blank">Audi F1 Melbourne Event</a>
+                </div>
+            </div>            
+        </div>
+
+        <div class="case-study">
+            <div class="cs-content">
+                <h3 class="cs-title">"MyBox" (Codename) - F2P Match-3</h3>
+                <div class="cs-role">Senior Unity Developer</div>
+                <div class="cs-tags">
+                    <span class="tag">Project Architecture</span>
+                    <span class="tag">Odin Inspector (Tooling)</span>
+                    <span class="tag">UniTask / DOTween</span>
+                    <span class="tag">REST API</span>
+                </div>
+                
+                <div class="cs-text-block">
+                    <h4> Project Goal</h4>
+                    <p>Creating a scalable architecture for a large Free-to-Play mobile game, combining complex puzzle mechanics (match-3) with an extensive meta-game layer (economy, store, in-app purchases, base building, fleet expansion, periodic challenges).</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4> Challenge & Solution</h4>
+                    <p>The main bottleneck in the team was the level creation and iteration process by Level Designers. <strong>I solved this problem by writing a visual Level Editor from scratch inside Unity</strong>, with support for generating levels from prepared text templates. This allowed non-technical people to build and test hundreds of levels without looking into the code. 
+                        <br><br>
+                        Additionally, the project had typical challenges for F2P puzzle games - complex monetization mechanics, extensive gameplay mechanics, complex UI, meta-progression handling, backend integration, and the like. 
+                        <strong>The architecture I implemented allowed the team to efficiently develop the project in these areas.</strong></p>
+                </div>
+            </div>
+            <div class="cs-media">
+                <div class="cs-media-nda">
+                    <strong>NDA</strong><br><br>
+                    <small>Due to ongoing development and the pre-launch phase, I am unable to share multimedia materials from this project.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-study">
+            <div class="cs-content">
+                <h3 class="cs-title">Wedding Superhero - Wedding Arcade Machine</h3>
+                <div class="cs-role">Own business, built from scratch with Unity</div>
+                <div class="cs-tags">
+                    <span class="tag">Unity C#</span>
+                    <span class="tag">NodeJS Backend</span>
+                    <span class="tag">Hardware Build & Integration</span>
+                    <span class="tag">IoT / Microcontrollers</span>
+                </div>
+                
+                <div class="cs-text-block">
+                    <h4>Project Goal</h4>
+                    <p>Designing a commercial arcade machine from scratch (hardware + software) featuring a wedding tournament composed of mini-games, controlled by unconventional, physical props (wireless bottle, head-steering wheel, arcade controller). DIY construction of the arcade machine and controllers, market validation of the service, and market introduction.</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4>Challenge & Solution</h4>
+                    <p>Executing the intended idea (initially for my own wedding) from A to Z. <strong>I built wireless controllers</strong> (based on microcontrollers and custom software) communicating with Unity. For remote arcade machine operation and data storage, I wrote a simple NodeJS backend, and additionally complemented it with a simple administrative layer to manage the machine's operation without the need for a keyboard and mouse. 
+                    <br><br>
+                    <strong>I comprehensively implemented dynamic mini-games based on dedicated controllers</strong>, packaging everything into a cohesive retro arcade UI and tournament layer. 
+                    <br><br>
+                    Identifying competitors remained a problem - I based my approach on using a QR code scanner and designing custom physical hero cards containing a QR code with data necessary for the game. This gives player-guests both a souvenir and a ticket entitling them to easily join the tournament multiple times and improve their score.
+                    <br><br>
+                    I am gradually introducing the service to the local wedding market.</p>
+                </div>
+            </div>
+            <div class="cs-media">
+                <div class="yt-shorts-wrapper">
+                    <video controls playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; background-color: #000;">
+                        <source src="../vid/weselnysuperbohater.webm" type="video/webm">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">R&D</h2>
+        <div class="case-study">
+            <div class="cs-content">
+                <h3 class="cs-title">See Me Stories (by charactr)</h3>
+                <div class="cs-role">Unity Developer</div>
+                <div class="cs-tags">
+                    <span class="tag">ARFoundation</span>
+                    <span class="tag">Face Tracking</span>
+                    <span class="tag">Complex UI</span>
+                    <span class="tag">REST API</span>
+                </div>
+                
+                <div class="cs-text-block">
+                    <h4>XR/AR startup project for the US market</h4>
+                    <p>An application aimed at children and parents, allowing them to record their own voice narration and character facial expressions for interactive fairy tales.</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <p><strong>The main task was mapping facial expressions from the phone camera and transferring them to 3D and 2D models of fairy tale characters, as well as creating an architecture for recording fairy tale narration directly in the app, scene by scene. Additionally, I handled the implementation of complex app UI screens and REST API integration.</strong></p>
+                </div>
+            </div>
+            
+            <div class="cs-media">
+                <div class="cs-media-box">
+                    <img src="../img/seemestories.jpg" alt="App UI">
+                </div>
+                
+            </div>            
+        </div>
+
+        <h2 class="section-title">Other Projects</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <h3>Kraina Wilka - for Orizon Group</h3>
+                <div class="role">Unity Developer</div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">AR / XR</span>
+                    <span class="tag">Android</span>
+                    <span class="tag">Unity</span>
+                </div>
+                <p>An interactive AR application featuring several mini-games. The application served the Kraina Wilka brand from 2022-2025 as an interactive guide for tours around the Solina Lake area in Poland. In this project, I was responsible for the application architecture, AR integration, user interface implementation, AR mini-games implementation, and bug fixing.</p>
+            </div>
+
+            <div class="card">
+                <h3>Deadliest Catch: The Game - Moonlit Games / Ultimate Games</h3>
+                <div class="role">Junior Unity Developer</div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">Desktop</span>
+                    <span class="tag">Steam</span>
+                    <span class="tag">Unity</span>
+                </div>
+                <p>A simulation game based on the "Deadliest Catch" TV show about crab fishing. I was responsible for supporting the development team, implementing UI, and improving gameplay mechanics.</p>
+                <a href="https://store.steampowered.com/app/838630/Deadliest_Catch_The_Game/" class="btn-outline" target="_blank">Game on Steam</a>
+            </div>
+
+            <div class="card">
+                <h3>Baby Blake's Guns and Glory Port (ISG Gaming)</h3>
+                <div class="role">Unity Developer</div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">REST API</span>
+                    <span class="tag">Websockets</span>
+                    <span class="tag">Application Architecture</span>
+                    <span class="tag">Desktop -> Mobile Mechanics Porting</span>
+                </div>
+                <p>Porting core mechanics to validate the idea of bringing gameplay from a Roblox project to the mobile market. As an outsource team member, I worked on the demo application architecture, backend communication (REST + websockets), and preparing the basic structure of mechanics and multiplayer systems.</p>
+            </div>
+
+            <div class="card">
+                <h3>Miami English (by Educational Entertainment One)</h3>
+                <div class="role">EdTech Mobile</div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">REST API</span>
+                    <span class="tag">Mini-games</span>
+                    <span class="tag">Application Architecture</span>
+                </div>
+                <p>An application focused on gamifying the English learning process. Exercises in the form of mini-games, interactive flashcards, language boss fights. I was one of the main Unity Developers on the project for a year, where I dealt with implementing mechanics described in the design, API integration, and designing and implementing the project architecture as it grew.</p>
+            </div>
+
+            <div class="card">
+                <h3>Custom Dependency Injection System</h3>
+                <div class="role">Personal use / shared in projects</div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">C#</span>
+                    <span class="tag">Dependency Injection</span>
+                </div>
+                <p>The architecture of some projects carried out in the outsource team required a non-standard approach to inject dependencies into places where Zenject/Extenject failed. I implemented a working version of a DI system and documented its operation in detail.</p>
+                <a href="https://github.com/Poseidon-tools/Poseidon-Inseminator" class="btn-outline" target="_blank">Inseminator DI Repository</a>
+            </div>
+
+            <div class="card">
+                <h3>Joy Stories (Own Prototype)</h3>
+                <div class="role">Solo R&D</div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">ElevenLabs API</span>
+                    <span class="tag">Google Cloud</span>
+                    <span class="tag">Firebase SDK</span>
+                    <span class="tag">Unity</span>
+                </div>
+                <p>A prototype utilizing the ElevenLabs API to generate interactive children's fairy tales with mini-game elements, read in the parent's voice. The app prompted the user to read a text sample, then generated the narrator and allowed the generation of fairy tales personalized for the narrator's voice.</p>
+                <a href="https://youtu.be/5MbdpZseXdI" class="btn-outline" target="_blank">Watch video</a>
+            </div>
+
+            <div class="card">
+                <h3>Poseidon - Working Unity Framework</h3>
+                <div class="role"></div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">State Machines</span>
+                    <span class="tag">Object Pooling</span>
+                    <span class="tag">Pub-Sub Pattern</span>
+                    <span class="tag">Utility Tools</span>
+                </div>
+                <p>A framework supporting the development team's work on projects.</p>
+                <a href="https://github.com/Poseidon-tools/PoseidonFramework" class="btn-outline" target="_blank">GitHub Repository</a>
+            </div>
+            
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Mariusz Obajtek <br>
+        <a href="https://github.com/Muciojad" style="color: var(--accent); text-decoration: none;">github.com/Muciojad</a>
+    </footer>
+
+</body>
+</html>
