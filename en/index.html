@@ -31,7 +31,6 @@
         }
 
         header {
-            position: relative; /* Dodane, by przełącznik języka był pozycjonowany względem headera */
             max-width: 1000px;
             margin: 0 auto;
             padding: 80px 20px 60px;
@@ -285,6 +284,70 @@
             font-size: 0.9rem;
             border-top: 1px solid var(--border);
         }
+        .carousel {
+            position: relative;
+            aspect-ratio: 3 / 2;
+            background-color: #000;
+        }
+
+        .carousel .carousel-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .carousel .carousel-slide.is-active {
+            opacity: 1;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.45);
+            cursor: pointer;
+        }
+
+        .carousel-dot.is-active {
+            background-color: var(--accent);
+        }
+
+        .btn-primary {
+            display: block;
+            padding: 14px 20px;
+            background-color: var(--accent);
+            color: var(--bg);
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: filter 0.2s;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        a.cs-media-box {
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -300,35 +363,43 @@
     </header>
 
     <div class="container">
-        <h2 class="section-title">Recent Projects</h2>
+        <h2 class="section-title">Selected Projects</h2>
         
         <div class="case-study">
             <div class="cs-content">
                 <h3 class="cs-title">Audi Revolut F1 Team® Interactive Wall</h3>
-                <div class="cs-role">Lead Unity Software Engineer</div>
+                <div class="cs-role">Senior Unity Developer</div>
                 <div class="cs-tags">
                     <span class="tag">Live Kiosk</span>
                     <span class="tag">Hardware API</span>
                     <span class="tag">State Machines</span>
                     <span class="tag">Session Management</span>
                 </div>
-                
+
                 <div class="cs-text-block">
-                    <h4> Project Goal</h4>
-                    <p>Designing and implementing software for 5 parallel interactive kiosks for global F1 events. The event installation required the simultaneous operation of five kiosks, 4 of which offered the opportunity to participate in mini-games and view branding materials.</p>
+                    <h4>My Role in the Project</h4>
+                    <p>As a Senior Unity Developer, I was responsible for designing and implementing the application architecture, implementing the mini-games according to the designer's specification, and building the UI screens and app motion based on reference materials.</p>
                 </div>
 
                 <div class="cs-text-block">
-                    <h4> Challenge & Solution</h4>
-                    <p>One kiosk served as the main kiosk, displaying the leaderboard and controlling the content displayed on the other kiosks (synchronized branding split-video playing simultaneously on all kiosks, handling the interruption of this state when one of the 4 playable kiosks was activated). Additionally, the playable kiosks had to communicate with the leaderboard and collect analytical data. The UI was also highly "event-oriented" and very dynamic.</p>
+                    <h4>About the App</h4>
+                    <p>A system of 5 parallel interactive kiosks for global Audi Revolut F1 Team events. The kiosks in the event installation let participants compete in a series of mini-games (with a final leaderboard and prizes from the organizer) and browse sponsors' branding materials.</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4>Challenge</h4>
+                    <p>The kiosks had to work independently of each other (letting participants play the mini-games), but at the same time be able to turn into one large player for the main branding content (an Audi brand film shown simultaneously on all kiosks, split into display segments).</p>
                     <br>
-                    <p><strong>I designed and implemented a shared kiosk architecture with separated kiosk roles, based on state machines and an event-driven approach. Using the DOTween library and a custom UI popup system, I brought the dynamic UI design to life across the entire application. I implemented all mini-games according to the game design department's requirements, ensuring appropriate feedback for players at the kiosks.</strong></p>
+                    <p>I designed and implemented a shared kiosk architecture with separate kiosk roles, based on state machines. Firebase Realtime Database was chosen for communication and shared kiosk state, and the "brain" kiosk used the state of the other kiosks to decide whether all conditions were met to start the state that played the main marketing film on all kiosks.</p>
                 </div>
             </div>
-            
+
             <div class="cs-media">
-                <div class="cs-media-box">
-                    <img src="../img/f1.jpg" alt="F1 Kiosk">
+                <div class="cs-media-box carousel" data-interval="4500">
+                    <img class="carousel-slide is-active" src="../img/audi-live-1.webp" alt="Audi F1 kiosks at the live event">
+                    <img class="carousel-slide" src="../img/audi-live-2.webp" alt="Audi F1 kiosks at the live event - side view">
+                    <img class="carousel-slide" src="../img/f1.jpg" alt="Audi F1 kiosk">
+                    <div class="carousel-dots"></div>
                 </div>
                <!-- <div class="cs-media-box">
                     <img src="../img/f1-screens.jpg" alt="F1 Kiosk Screens">
@@ -341,16 +412,16 @@
                         </video>
                     </div>
                 </div>
-                    
+
                 <div class="cs-role" style="text-align: center;">
                     <a href="https://www.audif1.com/en/2026/melbourne/activation/afloat/sign-up" target="_blank">Audi F1 Melbourne Event</a>
                 </div>
-            </div>            
+            </div>
         </div>
 
         <div class="case-study">
             <div class="cs-content">
-                <h3 class="cs-title">"MyBox" (Codename) - F2P Match-3</h3>
+                <h3 class="cs-title">"MyBox" - F2P Match-3 Puzzle</h3>
                 <div class="cs-role">Senior Unity Developer</div>
                 <div class="cs-tags">
                     <span class="tag">Project Architecture</span>
@@ -358,24 +429,89 @@
                     <span class="tag">UniTask / DOTween</span>
                     <span class="tag">REST API</span>
                 </div>
-                
+
                 <div class="cs-text-block">
-                    <h4> Project Goal</h4>
-                    <p>Creating a scalable architecture for a large Free-to-Play mobile game, combining complex puzzle mechanics (match-3) with an extensive meta-game layer (economy, store, in-app purchases, base building, fleet expansion, periodic challenges).</p>
+                    <h4>My Role in the Project</h4>
+                    <p>Creating a scalable architecture for a large Free-to-Play mobile game, combining complex puzzle mechanics (match-3) with an extensive meta-game layer (economy, store, in-app purchases, base building, fleet expansion, periodic challenges). I was one of two Senior Unity Developers on the project and was responsible for the vast majority of key architecture aspects and technical decisions.</p>
                 </div>
 
                 <div class="cs-text-block">
-                    <h4> Challenge & Solution</h4>
-                    <p>The main bottleneck in the team was the level creation and iteration process by Level Designers. <strong>I solved this problem by writing a visual Level Editor from scratch inside Unity</strong>, with support for generating levels from prepared text templates. This allowed non-technical people to build and test hundreds of levels without looking into the code. 
-                        <br><br>
-                        Additionally, the project had typical challenges for F2P puzzle games - complex monetization mechanics, extensive gameplay mechanics, complex UI, meta-progression handling, backend integration, and the like. 
-                        <strong>The architecture I implemented allowed the team to efficiently develop the project in these areas.</strong></p>
+                    <h4>Internal Tools</h4>
+                    <p>A major bottleneck in the team was the level creation and iteration process for Level Designers. <strong>I solved this problem by writing a visual Level Editor from scratch inside Unity</strong>, with support for generating levels from prepared text templates. This allowed designers to prototype levels quickly and test them efficiently.</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4>Project Complexity</h4>
+                    <p>The project came with challenges typical of F2P puzzle games, including complex monetization mechanics, extensive gameplay mechanics, a large number of UI screens, meta-progression handling and backend integration.</p>
                 </div>
             </div>
             <div class="cs-media">
-                <div class="cs-media-nda">
-                    <strong>NDA</strong><br><br>
-                    <small>Due to ongoing development and the pre-launch phase, I am unable to share multimedia materials from this project.</small>
+                <div class="cs-media-box" style="max-width: 320px; margin: 0 auto;">
+                    <video autoplay muted loop playsinline preload="metadata" aria-label="MyBox gameplay (match-3)" style="background-color: #000;">
+                        <source src="../vid/mybox.webm" type="video/webm">
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-study">
+            <div class="cs-content">
+                <h3 class="cs-title">Deadliest Catch: The Game</h3>
+                <div class="cs-role">Unity Developer · Moonlit Games</div>
+                <div class="cs-tags">
+                    <span class="tag">Unity C#</span>
+                    <span class="tag">PC / Steam</span>
+                    <span class="tag">Gameplay</span>
+                    <span class="tag">UI</span>
+                    <span class="tag">Performance Profiling</span>
+                    <span class="tag">Localization</span>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4>About the Game</h4>
+                    <p>A crab-fishing simulator set in the Bering Sea, based on the "Deadliest Catch" TV show. The game was released on Steam.</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4>My Role in the Project</h4>
+                    <p>I worked at Moonlit Games as a Unity Developer, as part of a team of several programmers. My main tasks were implementing the UI system and gameplay mechanics based on the design specification, fixing bugs reported by the QA department, profiling and optimizing game performance, and implementing the in-game localization system.</p>
+                </div>
+            </div>
+
+            <div class="cs-media">
+                <a class="cs-media-box" href="https://store.steampowered.com/app/838630/Deadliest_Catch_The_Game/" target="_blank" rel="noopener">
+                    <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/838630/header.jpg" alt="Deadliest Catch: The Game - Steam">
+                </a>
+                <a class="btn-primary" href="https://store.steampowered.com/app/838630/Deadliest_Catch_The_Game/" target="_blank" rel="noopener">View the game on Steam</a>
+            </div>
+        </div>
+
+        <div class="case-study">
+            <div class="cs-content">
+                <h3 class="cs-title">See Me Stories (charactr)</h3>
+                <div class="cs-role">Unity Developer · US start-up</div>
+                <div class="cs-tags">
+                    <span class="tag">ARFoundation</span>
+                    <span class="tag">Face Tracking</span>
+                    <span class="tag">Unity Timeline</span>
+                    <span class="tag">REST API</span>
+                    <span class="tag">App Architecture</span>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4>Project Goal</h4>
+                    <p>A mobile app for children and parents, developed from scratch for a US start-up. Users recorded their own voice narration and facial expressions, which the app transferred onto characters in interactive fairy tales and then played back as a finished story, scene by scene.</p>
+                </div>
+
+                <div class="cs-text-block">
+                    <h4>My Role in the Project</h4>
+                    <p>I was responsible for implementing the project architecture and the app's key features: <strong>recording and playback of facial expressions using AR</strong> (face tracking from the phone camera mapped onto 2D and 3D character models), app flow and screen behaviour. <strong>I wrote a custom wrapper for Unity Timeline</strong> to drive story scenes, built the app UI and integrated the REST API.</p>
+                </div>
+            </div>
+
+            <div class="cs-media">
+                <div class="cs-media-box">
+                    <img src="../img/seemestories.jpg" alt="See Me Stories app UI">
                 </div>
             </div>
         </div>
@@ -397,14 +533,12 @@
                 </div>
 
                 <div class="cs-text-block">
-                    <h4>Challenge & Solution</h4>
+                    <h4>Challenge</h4>
                     <p>Executing the intended idea (initially for my own wedding) from A to Z. <strong>I built wireless controllers</strong> (based on microcontrollers and custom software) communicating with Unity. For remote arcade machine operation and data storage, I wrote a simple NodeJS backend, and additionally complemented it with a simple administrative layer to manage the machine's operation without the need for a keyboard and mouse. 
                     <br><br>
                     <strong>I comprehensively implemented dynamic mini-games based on dedicated controllers</strong>, packaging everything into a cohesive retro arcade UI and tournament layer. 
                     <br><br>
-                    Identifying competitors remained a problem - I based my approach on using a QR code scanner and designing custom physical hero cards containing a QR code with data necessary for the game. This gives player-guests both a souvenir and a ticket entitling them to easily join the tournament multiple times and improve their score.
-                    <br><br>
-                    I am gradually introducing the service to the local wedding market.</p>
+                    Identifying competitors remained a problem - I based my approach on using a QR code scanner and designing custom physical hero cards containing a QR code with data necessary for the game. This gives player-guests both a souvenir and a ticket entitling them to easily join the tournament multiple times and improve their score.</p>
                 </div>
             </div>
             <div class="cs-media">
@@ -417,38 +551,19 @@
             </div>
         </div>
 
-        <h2 class="section-title">R&D</h2>
-        <div class="case-study">
-            <div class="cs-content">
-                <h3 class="cs-title">See Me Stories (by charactr)</h3>
-                <div class="cs-role">Unity Developer</div>
-                <div class="cs-tags">
-                    <span class="tag">ARFoundation</span>
-                    <span class="tag">Face Tracking</span>
-                    <span class="tag">Complex UI</span>
-                    <span class="tag">REST API</span>
-                </div>
-                
-                <div class="cs-text-block">
-                    <h4>XR/AR startup project for the US market</h4>
-                    <p>An application aimed at children and parents, allowing them to record their own voice narration and character facial expressions for interactive fairy tales.</p>
-                </div>
-
-                <div class="cs-text-block">
-                    <p><strong>The main task was mapping facial expressions from the phone camera and transferring them to 3D and 2D models of fairy tale characters, as well as creating an architecture for recording fairy tale narration directly in the app, scene by scene. Additionally, I handled the implementation of complex app UI screens and REST API integration.</strong></p>
-                </div>
-            </div>
-            
-            <div class="cs-media">
-                <div class="cs-media-box">
-                    <img src="../img/seemestories.jpg" alt="App UI">
-                </div>
-                
-            </div>            
-        </div>
-
         <h2 class="section-title">Other Projects</h2>
         <div class="grid">
+            <div class="card">
+                <h3>Custom Dependency Injection System</h3>
+                <div class="role">Personal use / shared in projects</div>
+                <div class="cs-tags" style="margin-bottom: 10px;">
+                    <span class="tag">C#</span>
+                    <span class="tag">Dependency Injection</span>
+                </div>
+                <p>The architecture of some projects carried out in the outsource team required a non-standard approach to inject dependencies into places where Zenject/Extenject failed. I implemented a working version of a DI system and documented its operation in detail.</p>
+                <a href="https://github.com/Poseidon-tools/Poseidon-Inseminator" class="btn-outline" target="_blank">Inseminator DI Repository</a>
+            </div>
+
             
             <div class="card">
                 <h3>Kraina Wilka - for Orizon Group</h3>
@@ -459,18 +574,6 @@
                     <span class="tag">Unity</span>
                 </div>
                 <p>An interactive AR application featuring several mini-games. The application served the Kraina Wilka brand from 2022-2025 as an interactive guide for tours around the Solina Lake area in Poland. In this project, I was responsible for the application architecture, AR integration, user interface implementation, AR mini-games implementation, and bug fixing.</p>
-            </div>
-
-            <div class="card">
-                <h3>Deadliest Catch: The Game - Moonlit Games / Ultimate Games</h3>
-                <div class="role">Junior Unity Developer</div>
-                <div class="cs-tags" style="margin-bottom: 10px;">
-                    <span class="tag">Desktop</span>
-                    <span class="tag">Steam</span>
-                    <span class="tag">Unity</span>
-                </div>
-                <p>A simulation game based on the "Deadliest Catch" TV show about crab fishing. I was responsible for supporting the development team, implementing UI, and improving gameplay mechanics.</p>
-                <a href="https://store.steampowered.com/app/838630/Deadliest_Catch_The_Game/" class="btn-outline" target="_blank">Game on Steam</a>
             </div>
 
             <div class="card">
@@ -494,17 +597,6 @@
                     <span class="tag">Application Architecture</span>
                 </div>
                 <p>An application focused on gamifying the English learning process. Exercises in the form of mini-games, interactive flashcards, language boss fights. I was one of the main Unity Developers on the project for a year, where I dealt with implementing mechanics described in the design, API integration, and designing and implementing the project architecture as it grew.</p>
-            </div>
-
-            <div class="card">
-                <h3>Custom Dependency Injection System</h3>
-                <div class="role">Personal use / shared in projects</div>
-                <div class="cs-tags" style="margin-bottom: 10px;">
-                    <span class="tag">C#</span>
-                    <span class="tag">Dependency Injection</span>
-                </div>
-                <p>The architecture of some projects carried out in the outsource team required a non-standard approach to inject dependencies into places where Zenject/Extenject failed. I implemented a working version of a DI system and documented its operation in detail.</p>
-                <a href="https://github.com/Poseidon-tools/Poseidon-Inseminator" class="btn-outline" target="_blank">Inseminator DI Repository</a>
             </div>
 
             <div class="card">
@@ -541,5 +633,6 @@
         <a href="https://github.com/Muciojad" style="color: var(--accent); text-decoration: none;">github.com/Muciojad</a>
     </footer>
 
+    <script src="../carousel.js"></script>
 </body>
 </html>
